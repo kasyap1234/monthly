@@ -3,6 +3,8 @@ package broker
 import (
 	"fmt"
 
+	"monthly/pkg/models"
+
 	kiteconnect "github.com/zerodha/gokiteconnect/v4"
 )
 
@@ -45,12 +47,16 @@ func (zc *ZerodhaClient) GetHoldings() (kiteconnect.Holdings, error) {
 	return holdings, nil
 }
 
-
-func(zc *ZerodhaClient)GetPositions()(kiteconnect.Positions,error){
-	positions,err :=zc.kc.GetPositions()
-	if err !=nil{
+func (zc *ZerodhaClient) GetPositions() (kiteconnect.Positions, error) {
+	positions, err := zc.kc.GetPositions()
+	if err != nil {
 		return kiteconnect.Positions{}, err
 	}
 	fmt.Println("Positions : %w", positions)
 	return positions, nil
+}
+
+func (zc *ZerodhaClient) PlaceOrder(orderPayload models.OrderPayload) (models.OrderResponse, error) {
+	_ = orderPayload
+	return models.OrderResponse{}, fmt.Errorf("zerodha: PlaceOrder not implemented")
 }
