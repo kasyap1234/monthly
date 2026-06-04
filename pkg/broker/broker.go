@@ -8,3 +8,6 @@ type Broker interface {
 	PlaceOrder(orderPayload models.OrderPayload) (models.OrderResponse, error)
 }
 
+type OrderStatus interface {
+	GetOrderBook() (models.OrderBookResponse, error)
+}
